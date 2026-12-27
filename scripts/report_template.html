@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新能源股票到底该用哪种模型？ · 研究结果</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#122f40;--muted:#4b6672;--teal:#006e64;--line:#d3e1df;--light:#f1f7f6;--warm:#a64924}
+html{font-size:16px;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#f4f7f6;font-variant-numeric:tabular-nums}
+body{margin:0}main{width:min(1120px,94%);margin:auto;padding:2rem 0 3rem}
+a{color:var(--teal);text-underline-offset:4px}nav,footer,.row{display:flex;justify-content:space-between;gap:.8rem;align-items:center;flex-wrap:wrap}
+nav{font-size:.9rem;color:var(--teal);font-weight:700;margin-bottom:2.2rem}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.85rem);line-height:1.3;letter-spacing:-.025em}h2{font-size:1.32rem}h3{font-size:1.04rem}
+p{color:var(--muted);line-height:1.8}.lead{margin:.85rem 0 1.5rem;max-width:65em}b,strong{color:var(--ink)}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.75rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2.3rem;margin-top:1.2rem}
+.bar{display:grid;grid-template-columns:6em 1fr 4.7em;align-items:center;gap:1rem;margin:1rem 0;font-size:.96rem}
+.rail{height:12px;border-radius:3px;background:var(--light);overflow:hidden}.fill{height:100%;background:#7a92a1;border-radius:3px}.top{background:var(--teal)}
+.bar b{text-align:right}.note{font-size:.88rem;margin-top:.65rem;color:var(--muted)}
+.hint{font-size:.8rem;color:var(--teal);font-weight:700;letter-spacing:.05em;margin-bottom:.35rem}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border-radius:10px;overflow:hidden;margin:1.25rem 0;background:var(--line)}
+.kpis>div{background:#eff6f5;padding:1.15rem 1.25rem}.kpis span,.kpis small{display:block;font-size:.86rem;color:var(--muted)}
+.kpis strong{display:block;font-size:clamp(1.55rem,3vw,2rem);font-weight:700;margin:.28rem 0;letter-spacing:-.02em}
+.kpis>div:first-child{background:#11424a}.kpis>div:first-child *{color:white}
+select,button{font:inherit;color:var(--ink);border:1px solid #b6caca;background:#fff;border-radius:8px;padding:.4rem .65rem;cursor:pointer}label,button{font-size:.9rem}
+button:hover,button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}:focus-visible{outline:3px solid #2196a3;outline-offset:3px}
+.toolbar{margin:1rem 0 .7rem}.filters{display:flex;gap:.4rem;flex-wrap:wrap}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:.94rem}
+th,td{padding:.75rem .5rem;border-bottom:1px solid var(--line)}th{font-size:.83rem;color:var(--muted);background:#f5f8f9}
+td:first-child,th:first-child{text-align:left}td:nth-child(2),th:nth-child(2){text-align:left}
+td code{font:inherit;font-size:.8rem;color:var(--muted)}tr:hover td{background:#f5fbf9}
+.hit,.positive{color:var(--teal);font-weight:650}.miss,.negative{color:var(--warm);font-weight:650}
+.delta{display:flex;justify-content:flex-end;align-items:center;gap:.65rem}.track{position:relative;width:88px;height:9px;background:#f2f5f6;border-radius:2px}
+.track:before{content:"";position:absolute;top:-2px;bottom:-2px;left:50%;width:1px;background:#75909a}.track i{position:absolute;height:100%;top:0;background:var(--teal)}
+.negative i{background:var(--warm)}.delta span{width:3.6em}.callout{border-left:3px solid #bd7443;background:#fdf8f1;padding:.9rem 1rem;margin-top:1.2rem}
+.callout p{font-size:.91rem;margin-top:.25rem;color:#664a37}footer{font-size:.82rem;color:var(--muted);margin-top:1rem}#summary{font-size:.96rem}
+@media(max-width:740px){main{padding-top:1rem}nav{margin-bottom:1.5rem}.grid{grid-template-columns:1fr;gap:1rem}.kpis{grid-template-columns:1fr 1fr}.panel{padding:1.1rem}.bar{gap:.45rem}.kpis>div{padding:.8rem}th,td{padding:.65rem}table td:first-child,table th:first-child{position:sticky;left:0;background:white;z-index:1}.filters button{font-size:.85rem}td code{display:block}}
+@media print{body,html{background:#fff}main{width:100%;padding:0}nav{margin-bottom:1rem}h1{font-size:1.8rem}.panel{break-inside:avoid;padding:1rem}.toolbar{display:none}.tablewrap{overflow:visible}th,td{padding:.38rem;font-size:9pt}.track{display:none}.kpis>div{padding:.65rem}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<main>
+<nav><span>中证新能源　/　量价数据与机器学习</span><a href="https://github.com/T0705-314/new-energy-quant">查看 GitHub 项目 ↗</a></nav>
+<h1>新能源股票，应该逐股选模型吗？</h1>
+<p class="lead">随机森林在 40 只股票中拿到的第一名最多，但逻辑回归的平均准确率更高。用 9 只代表股为另外 15 只股票推荐模型，能否超过统一使用一种模型的表现？</p>
+<section class="panel">
+<div class="hint">01　开发样本　/　40 只股票</div>
+<h2>按胜出次数和平均准确率排序，结果不同</h2>
+<div class="grid">
+<div><h3>最佳模型标签数</h3><div id="wins"></div></div>
+<div><h3>买入信号分类准确率的等权均值</h3><div id="avg"></div></div>
+</div>
+<p class="note">按论文表 8 的最佳标签计数，并列时沿用原表。每类模型按领先次优模型的差值选出 3 只代表股。相似度由 10 项量价统计量的马氏距离衡量。</p>
+</section>
+<section class="panel">
+<div class="hint">02　验证样本　/　15 只股票</div>
+<div class="row"><h2>推荐模型与固定模型逐股比较</h2>
+<label>固定使用　<select id="baseline"><option value="LR">逻辑回归</option><option value="RF">随机森林</option><option value="XGB">XGBoost</option></select></label></div>
+<div class="kpis" id="kpis"></div>
+<p id="summary" aria-live="polite"></p>
+<div class="row toolbar"><div class="filters" id="filters"><button data-match="all" aria-pressed="true">全部 15 只</button><button data-match="yes" aria-pressed="false">命中最优</button><button data-match="no" aria-pressed="false">未命中</button></div>
+<label>排序　<select id="sort"><option value="source">原表顺序</option><option value="desc">相对优势从高到低</option><option value="asc">相对优势从低到高</option></select></label></div>
+<div class="tablewrap"><table><thead><tr><th>验证股</th><th>推荐模型</th><th>是否最优</th><th>推荐准确率</th><th>固定准确率</th><th>差值（百分点）</th></tr></thead><tbody id="detail"></tbody></table></div>
+<p class="note" id="count"></p>
+<div class="callout"><strong>原论文有两组不同的汇总结果</strong><p>本页按表 11 对每只股票推荐的模型取值后等权平均，得到 66.00%。表 12 单列的原始汇总是推荐方案 66.85%、基准 65.21%，无法从表 11 直接复算。两者分别保留。以上指标衡量分类和选模表现，未测算交易收益。</p></div>
+</section>
+<section class="panel">
+<div class="hint">03　指数实验　/　440 个训练样本，110 个测试样本</div>
+<h2>特征筛选与调参后，三个模型的表现如何变化？</h2>
+<div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>模型</th><th>特征数</th><th>原准确率</th><th>调整后</th><th>差值（百分点）</th><th>调整后 AUC</th></tr></thead><tbody id="index"></tbody></table></div>
+<p class="note">来源为论文表 5、表 7 及第 4.3 节。XGBoost 的初始准确率在正文中有两处不同记载，此处采用第 4.3 节末的成对比较。指数实验与上方的个股验证分开计算。</p>
+</section>
+<footer><span>原始研究区间　2023-07-03 至 2026-01-14</span><span>结果页可离线浏览　/　仅供研究展示</span></footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const labels={RF:"随机森林",XGB:"XGBoost",LR:"逻辑回归"}, models=Object.keys(labels);
+const pct=(n,d=2)=>(n*100).toFixed(d)+"%";
+const avg=a=>a.reduce((s,n)=>s+n,0)/a.length;
+const pp=(v,d=2)=>(v>0?"+":"")+(v*100).toFixed(d);
+const style=v=>v>0?"positive":v<0?"negative":"";
+let state="all";
+function bars(arr,format,max){
+  const top=Math.max(...arr);
+  return models.map((m,i)=>'<div class="bar"><span>'+labels[m]+'</span><div class="rail"><div class="fill '+(arr[i]===top?'top':'')+'" style="width:'+100*arr[i]/max+'%"></div></div><b>'+format(arr[i])+'</b></div>').join("");
+}
+el("wins").innerHTML=bars(models.map(m=>data.selection.filter(r=>r.best===m).length),v=>v+' 只',40);
+el("avg").innerHTML=bars(models.map(m=>avg(data.selection.map(r=>r[m]))),v=>pct(v),1);
+function render(){
+  const base=el("baseline").value, order=el("sort").value;
+  const all=data.validation.map(r=>{
+    const val=r[r.recommended],best=Math.max(...models.map(m=>r[m]));
+    return {...r,val,hit:val===best,tie:models.filter(m=>r[m]===best).length>1,delta:val-r[base]};
+  });
+  const hit=all.filter(r=>r.hit).length, win=all.filter(r=>r.delta>0).length, loss=all.filter(r=>r.delta<0).length;
+  const rec=avg(all.map(r=>r.val)),fixed=avg(all.map(r=>r[base]));
+  const cards=[["选模命中",hit+" / "+all.length,"含 1 只并列第一"],["推荐平均准确率",pct(rec),"逐股等权平均"],["固定平均准确率",pct(fixed,3),labels[base]],["平均差值",pp(rec-fixed,3),"个百分点"]];
+  el("kpis").innerHTML=cards.map(([a,b,c])=>'<div><span>'+a+'</span><strong>'+b+'</strong><small>'+c+'</small></div>').join('');
+  el("summary").textContent="相较于统一使用"+labels[base]+"，推荐方案在 "+win+" 只股票上更好，"+(all.length-win-loss)+" 只持平，"+loss+" 只更差。命中表示所选模型在该股的三种候选中准确率最高，允许并列。";
+  const rows=all.filter(r=>state==="all"||r.hit===(state==="yes"));
+  if(order!=="source") rows.sort((a,b)=>(a.delta-b.delta)*(order==="asc"?1:-1));
+  el("detail").innerHTML=rows.map(r=>{
+    const w=Math.min(50,Math.abs(r.delta)*300),l=r.delta<0?50-w:50;
+    return '<tr><td><b>'+r.name+'</b>　<code>'+r.ts_code+'</code></td><td>'+labels[r.recommended]+'</td><td class="'+(r.hit?'hit':'miss')+'">'+(r.hit?(r.tie?'并列最优':'命中'):'未命中')+'</td><td>'+pct(r.val)+'</td><td>'+pct(r[base])+'</td><td><div class="delta '+style(r.delta)+'"><div class="track"><i style="width:'+w+'%;left:'+l+'%"></i></div><span>'+pp(r.delta)+'</span></div></td></tr>';
+  }).join("");
+  el("count").textContent="当前展示 "+rows.length+" 只。筛选仅影响明细，上方指标始终基于全部 15 只股票。";
+}
+el("filters").addEventListener("click",e=>{
+  if(!e.target.dataset.match)return;
+  state=e.target.dataset.match;
+  for(const btn of el("filters").querySelectorAll("button"))btn.setAttribute("aria-pressed",String(btn===e.target));
+  render();
+});
+el("baseline").onchange=el("sort").onchange=render;
+el("index").innerHTML=data.index.map(r=>{
+  const diff=r.accuracy_after-r.accuracy_before;
+  return '<tr><td><b>'+labels[r.model]+'</b></td><td>'+r.features_before+' → '+r.features_after+'</td><td>'+pct(r.accuracy_before)+'</td><td>'+pct(r.accuracy_after)+'</td><td class="'+style(diff)+'">'+pp(diff)+'</td><td>'+r.auc_after.toFixed(4)+'</td></tr>';
+}).join("");
+render();
+</script>
+</html>

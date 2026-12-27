@@ -1,0 +1,4 @@
+model,features_before,features_after,accuracy_before,accuracy_after,auc_before,auc_after
+RF,51,41,0.6182,0.7000,0.6046,0.6914
+XGB,51,35,0.5727,0.6364,0.6355,0.6753
+LR,51,11,0.7091,0.6727,0.6895,0.6936
