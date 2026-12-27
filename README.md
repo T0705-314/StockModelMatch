@@ -39,7 +39,9 @@ python scripts/download.py --prompt
 Rscript --vanilla run.R all
 ```
 
-若指数接口受限，可以先执行 `python scripts/download.py --stocks-only --prompt` 和 `Rscript --vanilla run.R all --stocks-only`，只跑 55 只股票。重新执行下载命令时校验并复用已有文件，显式指定 `--refresh` 才重新请求已有标的。
+若 Tushare 指数额度不足，可执行 `python scripts/download.py --index-source csi --prompt`。该选项仅对指数使用[中证指数官网](https://www.csindex.com.cn/zh-CN/indices/index-detail/399808)的公开日线，个股仍用 Tushare。两种指数来源分开缓存，源站保留精度不同，`data/manifest.csv` 和导出行情标记了实际来源。只有 Tushare 的请求会用到个人密钥。
+
+如果只需要个股，可以执行 `python scripts/download.py --stocks-only --prompt` 和 `Rscript --vanilla run.R all --stocks-only`，只跑 55 只股票。重新执行下载命令时校验并复用已有文件，显式指定 `--refresh` 才重新请求已有标的。
 
 | 命令 | 用途 | 输出 |
 |---|---|---|

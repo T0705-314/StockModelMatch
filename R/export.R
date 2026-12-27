@@ -40,7 +40,8 @@ export_local <- function(stocks_only = FALSE) {
     x <- raw[[id]]
     asset <- match_rows(id, universe)
     in_study <- x$trade_date >= 20230703 & x$trade_date <= 20260114
-    quotes[[id]] <- data.frame(ts_code = id, name = asset$name, pool = asset$pool,
+    provider <- if (asset$pool == "index" && !file.exists("data/raw/399808.SZ.csv")) "CSI" else "Tushare"
+    quotes[[id]] <- data.frame(ts_code = id, name = asset$name, pool = asset$pool, source = provider,
                                x[, -1], in_study = in_study)
     sample <- prepare(x[in_study, ])
     f <- sample$x
@@ -65,7 +66,7 @@ export_local <- function(stocks_only = FALSE) {
       f, MACD_diff_legacy = original$MACD_diff)
     inventory[[id]] <- data.frame(
       ts_code = id, name = asset$name, pool = asset$pool,
-      first = min(x$trade_date), last = max(x$trade_date),
+      source = provider, first = min(x$trade_date), last = max(x$trade_date),
       downloaded = nrow(x), study = sum(in_study), usable = nrow(f),
       legacy_train = length(ls$train), legacy_test = length(ls$test),
       temporal_train = length(ts$train), temporal_eval = length(ts$test))

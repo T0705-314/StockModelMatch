@@ -31,6 +31,21 @@ class DownloadContracts(unittest.TestCase):
                 rows[-1][key] = value
                 dl.validate(rows, "000009.SZ", dl.STOP)
 
+    def test_csi_units_and_prior_close(self):
+        records = []
+        for i, row in enumerate(synthetic()):
+            records.append(dict(tradeDate=row["trade_date"], indexCode="399808", open=110,
+                                high=112, low=109, close=110 + i % 2, change=1, changePct=.91,
+                                tradingVol=122500, tradingValue=1.25))
+        records.insert(0, dict(records[0], tradeDate="20230630", close=107))
+        bars = dl.normalize_csi(records[::-1])
+        self.assertEqual(bars[0]["pre_close"], 107)
+        self.assertEqual(bars[1]["pre_close"], 110)
+        self.assertEqual(bars[0]["vol"], 1225)
+        self.assertEqual(bars[0]["amount"], 125000)
+        with self.assertRaises(ValueError):
+            dl.normalize_csi(records[1:])
+
     def test_does_not_redirect(self):
         self.assertTrue(dl.ENDPOINT.startswith("https://"))
         self.assertIsNone(dl.NoRedirect().redirect_request())

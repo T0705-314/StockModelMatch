@@ -6,6 +6,10 @@ read_quotes <- function(symbol, folder = "data/raw") {
   archive <- getOption("newenergy.quotes")
   if (is.null(archive)) {
     path <- file.path(folder, paste0(symbol, ".csv"))
+    if (symbol == "399808.SZ" && !file.exists(path) && folder == "data/raw") {
+      path <- "data/csi/399808.SZ.csv"
+      if (file.exists(path)) message("Index source: CSI (rounded prices)")
+    }
     if (!file.exists(path)) stop("Missing ", symbol, ". Run python scripts/download.py first.")
     x <- read_table(path)
   } else {
