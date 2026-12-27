@@ -16,6 +16,13 @@ stopifnot(vote(c("RF", "LR", "LR")) == "LR", vote(c("XGB", "LR", "RF")) == "XGB"
 failed <- function(expr) inherits(try(force(expr), silent = TRUE), "try-error")
 stopifnot(failed(match_rows("unknown", universe)),
           failed(match_rows("000009.SZ", rbind(universe, universe[2, ]))))
+# Scaling before fitting is required for the stock replay. Test-only extremes
+# must not affect the fitted scale. The MA levels and signs must remain unchanged.
+toy <- data.frame(MA5 = 1:5, price_ma20_cross = c(-1, 0, 1, 1, -1),
+                  K = c(1, 2, 3, 40, 500), J = rep(9, 5))
+scaled <- scale_stock(toy, 1:3)
+stopifnot(identical(toy[1:2], scaled[1:2]), all(scaled$K == c(-1, 0, 1, 38, 498)),
+          all(scaled$J == 0))
 set.seed(7)
 pts <- data.frame(ts_code = letters[1:14], matrix(rnorm(140), ncol = 10))
 proto <- data.frame(ts_code = letters[1:9], model = rep(models, each = 3))
@@ -53,6 +60,16 @@ if (all(vapply(packages, requireNamespace, logical(1), quietly = TRUE))) {
             identical(x$y[1:439], extra$y[1:439]),
             all(x$y == as.integer((raw$pct_chg[59:608] + raw$pct_chg[60:609] +
                     raw$pct_chg[61:610]) / 3 < 2 & close[62:611] > close[61:610])))
+  development <- temporal_split(x, x$day, TRUE)
+  stopifnot(length(development$train) == 351, length(development$test) == 87,
+            max(x$label_day[development$test]) < min(x$day[split$test]))
+  old_fit <- evaluate(old, legacy_split(old, FALSE), "legacy", "000009.SZ")
+  stopifnot(all(old_fit$detail$n_train == 440L), all(old_fit$detail$n_test == 110L),
+            all(old_fit$detail$features == c(41, 35, 11)))
+  csv_path <- tempfile(fileext = ".csv")
+  excel_csv(data.frame(ts_code = "000009.SZ", name = "中国宝安"), csv_path)
+  back <- read.csv(csv_path, fileEncoding = "UTF-8-BOM", stringsAsFactors = FALSE)
+  stopifnot(back$name == "中国宝安", back$ts_code == "000009.SZ")
   fit <- evaluate(x, split, "temporal", "000009.SZ")
   stopifnot(nrow(fit$detail) == 3, all(is.finite(fit$detail$accuracy)))
   grids <- setNames(lapply(models, function(m) head(parameter_grid(m), 1)), models)

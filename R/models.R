@@ -76,6 +76,27 @@ legacy_split <- function(sample, is_index) {
   list(train = idx, test = setdiff(seq_len(n), idx))
 }
 
+scale_stock <- function(data, train) {
+  # Scripts 4 and 6 exempt moving averages and their four sign indicators.
+  keep_raw <- grepl("^MA[0-9]+$|_cross$", names(data))
+  for (name in names(data)[!keep_raw]) {
+    v <- data[[name]][train]
+    spread <- sd(v)
+    data[[name]] <- if (spread > 0) (data[[name]] - mean(v)) / spread else 0
+  }
+  data
+}
+
+temporal_split <- function(sample, calendar, development) {
+  stopifnot(length(calendar) == 550L)
+  cutoff <- calendar[441]
+  if (!development) return(time_split(sample, cutoff))
+  split <- time_split(sample, calendar[353], calendar[439])
+  split$test <- split$test[sample$label_day[split$test] < cutoff]
+  stopifnot(length(split$test) >= 10L, all(sample$label_day[split$test] < cutoff))
+  split
+}
+
 evaluate <- function(sample, split, mode, symbol, is_index = FALSE) {
   train <- split$train
   test <- split$test
@@ -88,6 +109,9 @@ evaluate <- function(sample, split, mode, symbol, is_index = FALSE) {
     set.seed(123)
     continuous <- !grepl("_cross$", names(data))
     data[continuous] <- as.data.frame(scale(data[continuous]))
+  }
+  if (mode == "legacy" && !is_index) {
+    data <- scale_stock(data, train)
   }
   if (mode == "temporal") set.seed(123)
   details <- list()

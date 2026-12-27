@@ -18,8 +18,6 @@ run_experiment <- function(mode, base = "results", stocks_only = FALSE) {
   }
   stopifnot(length(calendar) == 550L)
   cutoff <- calendar[441]
-  inner_start <- calendar[353]
-  inner_end <- calendar[439]
   for (i in seq_len(nrow(assets))) {
     id <- assets$ts_code[i]
     pool <- assets$pool[i]
@@ -31,13 +29,7 @@ run_experiment <- function(mode, base = "results", stocks_only = FALSE) {
       history <- raw[8:(nrow(raw) - 60L), , drop = FALSE]
     } else {
       # Development stocks produce labels before the outer test window starts.
-      if (pool == "selection") {
-        split <- time_split(sample, inner_start, inner_end)
-        split$test <- split$test[sample$label_day[split$test] < cutoff]
-        stopifnot(length(split$test) >= 10L, all(sample$label_day[split$test] < cutoff))
-      } else {
-        split <- time_split(sample, cutoff)
-      }
+      split <- temporal_split(sample, calendar, pool == "selection")
       history <- sample$raw[sample$day < cutoff, , drop = FALSE]
       stopifnot(max(history$trade_date) < cutoff)
     }

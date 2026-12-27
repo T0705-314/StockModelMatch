@@ -39,7 +39,7 @@ td code{font:inherit;font-size:.8rem;color:var(--muted)}tr:hover td{background:#
 <main>
 <nav><span>中证新能源　/　量价数据与机器学习</span><a href="https://github.com/T0705-314/new-energy-quant">查看 GitHub 项目 ↗</a></nav>
 <h1>新能源股票，应该逐股选模型吗？</h1>
-<p class="lead">随机森林在 40 只股票中拿到的第一名最多，但逻辑回归的平均准确率更高。用 9 只代表股为另外 15 只股票推荐模型，能否超过统一使用一种模型的表现？</p>
+<p class="lead">40 只开发股中，随机森林胜出次数最多，逻辑回归平均准确率最高。用 9 只代表股选模型，能否在另外 15 只股票上胜出？</p>
 <section class="panel">
 <div class="hint">01　开发样本　/　40 只股票</div>
 <h2>按胜出次数和平均准确率排序，结果不同</h2>
@@ -59,6 +59,7 @@ td code{font:inherit;font-size:.8rem;color:var(--muted)}tr:hover td{background:#
 <label>排序　<select id="sort"><option value="source">原表顺序</option><option value="desc">相对优势从高到低</option><option value="asc">相对优势从低到高</option></select></label></div>
 <div class="tablewrap"><table><thead><tr><th>验证股</th><th>推荐模型</th><th>是否最优</th><th>推荐准确率</th><th>固定准确率</th><th>差值（百分点）</th></tr></thead><tbody id="detail"></tbody></table></div>
 <p class="note" id="count"></p>
+<div class="callout"><strong id="caseTitle"></strong><p id="caseText"></p></div>
 <div class="callout"><strong>原论文有两组不同的汇总结果</strong><p>本页按表 11 对每只股票推荐的模型取值后等权平均，得到 66.00%。表 12 单列的原始汇总是推荐方案 66.85%、基准 65.21%，无法从表 11 直接复算。两者分别保留。以上指标衡量分类和选模表现，未测算交易收益。</p></div>
 </section>
 <section class="panel">
@@ -95,6 +96,9 @@ function render(){
   const cards=[["选模命中",hit+" / "+all.length,"含 1 只并列第一"],["推荐平均准确率",pct(rec),"逐股等权平均"],["固定平均准确率",pct(fixed,3),labels[base]],["平均差值",pp(rec-fixed,3),"个百分点"]];
   el("kpis").innerHTML=cards.map(([a,b,c])=>'<div><span>'+a+'</span><strong>'+b+'</strong><small>'+c+'</small></div>').join('');
   el("summary").textContent="相较于统一使用"+labels[base]+"，推荐方案在 "+win+" 只股票上更好，"+(all.length-win-loss)+" 只持平，"+loss+" 只更差。命中表示所选模型在该股的三种候选中准确率最高，允许并列。";
+  const impact=all.reduce((a,b)=>Math.abs(a.delta)>Math.abs(b.delta)?a:b);
+  el("caseTitle").textContent="与固定"+labels[base]+"的差距在哪只股票上最大？";
+  el("caseText").textContent=impact.name+"的推荐模型为"+labels[impact.recommended]+"，准确率 "+pct(impact.val)+"，固定使用"+labels[base]+"为 "+pct(impact[base])+"。差值为 "+pp(impact.delta)+" 个百分点，折算到 15 只股票的等权均值，贡献为 "+pp(impact.delta/all.length,3)+" 个百分点。";
   const rows=all.filter(r=>state==="all"||r.hit===(state==="yes"));
   if(order!=="source") rows.sort((a,b)=>(a.delta-b.delta)*(order==="asc"?1:-1));
   el("detail").innerHTML=rows.map(r=>{

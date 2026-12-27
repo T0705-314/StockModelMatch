@@ -54,8 +54,7 @@ export_local <- function(stocks_only = FALSE) {
       legacy_features[61:(nrow(z) - 7L), ]), check.attributes = FALSE)))
     ls <- legacy_split(sample, asset$pool == "index")
     early <- asset$pool == "selection"
-    ts <- if (early) time_split(sample, days[353], days[439]) else time_split(sample, days[441])
-    if (early) ts$test <- ts$test[sample$label_day[ts$test] < days[441]]
+    ts <- temporal_split(sample, days, early)
     mark <- rep("excluded", nrow(f))
     mark[ts$train] <- "train"
     mark[ts$test] <- if (early) "development" else "test"
