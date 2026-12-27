@@ -1,8 +1,8 @@
 # 新能源股票买入信号预测与模型推荐
 
-**能否根据一只股票的量价特征，提前为它选出更合适的分类模型？** 本项目以中证新能源指数和 55 只股票为样本，比较随机森林、XGBoost 和正则化逻辑回归，再用马氏距离与 K 近邻方法做模型选择。
+**能否根据一只股票的量价特征，提前为它选出更合适的分类模型？** StockModelMatch 以中证新能源指数和 55 只股票为样本，比较随机森林、XGBoost 和正则化逻辑回归，再用马氏距离与 K 近邻方法做模型选择。
 
-[下载交互报告](https://github.com/T0705-314/new-energy-quant/raw/refs/heads/main/docs/report.html)（保存后用浏览器打开）　[研究方法与结果核对](docs/methods.md)　[逐股验证表](reference/validation.csv)
+[下载交互报告](https://github.com/T0705-314/StockModelMatch/raw/refs/heads/main/docs/report.html)（保存后用浏览器打开）　[研究方法与结果核对](docs/methods.md)　[逐股验证表](reference/validation.csv)
 
 ![40 只股票的模型比较与 15 只验证股的选模结果](docs/overview.svg)
 
